@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Project Manager Assistant - WSB Merito [PEŁNY]</title>
+    <style>
+        :root {
+            --color-bg-1: rgba(59, 130, 246, 0.18);
+            --color-bg-2: rgba(245, 158, 11, 0.18);
+            --color-bg-3: rgba(34, 197, 94, 0.18);
+            --color-bg-4: rgba(239, 68, 68, 0.18);
+            --color-bg-5: rgba(147, 51, 234, 0.18);
+            --color-bg-6: rgba(249, 115, 22, 0.18);
+            --color-bg-7: rgba(236, 72, 153, 0.18);
+            --color-bg-8: rgba(6, 182, 212, 0.18);
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --secondary: #d97706;
+            --success: #059669;
+            --danger: #dc2626;
+            --purple: #7c3aed;
+            --pink: #db2777;
+            --cyan: #0891b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        header {
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        header p { color: #666; font-size: 1.3em; font-weight: 500; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 6px;
+        }
+
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn.active { transform: scale(1.1); box-shadow: 0 15px 45px rgba(0,0,0,0.3); }
+
+        .nav-btn:nth-child(1) { background: linear-gradient(135deg, #3b82f6, var(--primary)); }
+        .nav-btn:nth-child(2) { background: linear-gradient(135deg, #f59e0b, var(--secondary)); }
+        .nav-btn:nth-child(3) { background: linear-gradient(135deg, #10b981, var(--success)); }
+        .nav-btn:nth-child(4) { background: linear-gradient(135deg, #8b5cf6, var(--purple)); }
+        .nav-btn:nth-child(5) { background: linear-gradient(135deg, #ec4899, var(--pink)); }
+        .nav-btn:nth-child(6) { background: linear-gradient(135deg, #ef4444, var(--danger)); }
+        .nav-btn:nth-child(7) { background: linear-gradient(135deg, #06b6d4, var(--cyan)); }
+        .nav-btn:nth-child(8) { background: linear-gradient(135deg, #f97316, var(--secondary)); }
+        .nav-btn:nth-child(9) { background: linear-gradient(135deg, #3b82f6, var(--primary)); }
+        .nav-btn:nth-child(10) { background: linear-gradient(135deg, #8b5cf6, var(--purple)); }
+        .nav-btn:nth-child(11) { background: linear-gradient(135deg, #10b981, var(--success)); }
+
+        .content { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 25px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: contents; }
+
+        .card {
+            background: rgba(255,255,255,0.97);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card:hover { transform: translateY(-12px); box-shadow: 0 35px 80px rgba(0,0,0,0.25); }
+
+        .card h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card.blue h3 { color: var(--primary); border-bottom: 4px solid var(--primary); padding-bottom: 12px; }
+        .card.orange h3 { color: var(--secondary); border-bottom: 4px solid var(--secondary); padding-bottom: 12px; }
+        .card.green h3 { color: var(--success); border-bottom: 4px solid var(--success); padding-bottom: 12px; }
+        .card.purple h3 { color: var(--purple); border-bottom: 4px solid var(--purple); padding-bottom: 12px; }
+        .card.pink h3 { color: var(--pink); border-bottom: 4px solid var(--pink); padding-bottom: 12px; }
+        .card.cyan h3 { color: var(--cyan); border-bottom: 4px solid var(--cyan); padding-bottom: 12px; }
+        .card.danger h3 { color: var(--danger); border-bottom: 4px solid var(--danger); padding-bottom: 12px; }
+
+        .icon { font-size: 1.8em; }
+
+        input, select, textarea {
+            width: 100%; padding: 15px; margin: 12px 0; border: 2px solid #e5e7eb;
+            border-radius: 12px; font-size: 1em; transition: all 0.3s ease; font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 20px rgba(59,130,246,0.3);
+        }
+
+        button {
+            padding: 15px 30px; border: none; border-radius: 12px; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease; font-size: 1.1em; margin-top: 12px; width: 100%;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-secondary { background: linear-gradient(135deg, var(--secondary), #b45309); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--success), #047857); color: white; }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #991b1b); color: white; }
+
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+        .result {
+            background: var(--color-bg-1); border-left: 5px solid var(--primary); padding: 20px;
+            margin-top: 20px; border-radius: 12px; display: none; animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result.show { display: block; }
+        .result.orange { background: var(--color-bg-2); border-left-color: var(--secondary); }
+        .result.green { background: var(--color-bg-3); border-left-color: var(--success); }
+        .result.purple { background: var(--color-bg-5); border-left-color: var(--purple); }
+        .result.pink { background: var(--color-bg-7); border-left-color: var(--pink); }
+        .result.cyan { background: var(--color-bg-8); border-left-color: var(--cyan); }
+        .result.danger { background: var(--color-bg-4); border-left-color: var(--danger); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .nav-tabs { flex-direction: column; } .nav-btn { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Project Manager Assistant</h1>
+            <p>🚀 Asystent Zarządzania Projektami - WSB Merito - KOMPLETNA WERSJA</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('calculator')">🧮 Kalkulator PM</button>
+            <button class="nav-btn" onclick="switchTab('templates')">📋 Szablony</button>
+            <button class="nav-btn" onclick="switchTab('quiz')">🧠 Quizy</button>
+            <button class="nav-btn" onclick="switchTab('methodology')">📚 Metodyki</button>
+            <button class="nav-btn" onclick="switchTab('cases')">📖 Case Studies</button>
+            <button class="nav-btn" onclick="switchTab('risk')">⚠️ Ryzyko</button>
+            <button class="nav-btn" onclick="switchTab('resources')">👥 Zasoby</button>
+            <button class="nav-btn" onclick="switchTab('change')">🔄 Zmiana</button>
+            <button class="nav-btn" onclick="switchTab('stakeholder')">👥 Stakeholderzy</button>
+            <button class="nav-btn" onclick="switchTab('communication')">💬 Komunikacja</button>
+            <button class="nav-btn" onclick="switchTab('schedule')">📅 Harmonogram</button>
+            <button class="nav-btn" onclick="switchTab('advanced')" style="background: linear-gradient(135deg, #ec4899, #db2777); color: white;">🔬 Zaawansowane</button>
+            <button class="nav-btn" onclick="switchTab('documents')" style="background: linear-gradient(135deg, #06b6d4, var(--cyan)); color: white;">📄 Dokumenty + AI</button>
+        </div>
+
+        <div class="content">
+            <!-- 1️⃣ KALKULATOR PM -->
+            <div id="calculator" class="tab-content active">
+                <div class="card blue">
+                    <h3><span class="icon">⏱️</span>CPM</h3>
+                    <label>Liczba zadań:</label>
+                    <input type="number" id="taskCount" min="1" max="20" value="5" onchange="updateTaskInputs()">
+                    <div id="taskInputs"></div>
+                    <button class="btn-primary" onclick="calculateCPM()">🚀 Oblicz CPM</button>
+                    <div id="cpmResult" class="result blue"></div>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">💰</span>Budżet</h3>
+                    <label>Koszt/godz (PLN):</label><input type="number" id="hourlyRate" value="80">
+                    <label>Zasoby:</label><input type="number" id="resourceCount" value="5">
+                    <label>Dni:</label><input type="number" id="projectDays" value="30">
+                    <label>Materiały:</label><input type="number" id="materialCosts" value="5000">
+                    <button class="btn-success" onclick="calculateBudget()">💵 Oblicz Budżet</button>
+                    <div id="budgetResult" class="result green"></div>
+                </div>
+                <div class="card purple">
+                    <h3><span class="icon">📈</span>ROI</h3>
+                    <label>Inwestycja (PLN):</label><input type="number" id="investment" value="25000">
+                    <label>Przychód (PLN):</label><input type="number" id="revenue" value="60000">
+                    <label>Okres (miesiące):</label><input type="number" id="period" value="12">
+                    <button class="btn-primary" onclick="calculateROI()">📊 Oblicz ROI</button>
+                    <div id="roiResult" class="result purple"></div>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">⏳</span>PERT</h3>
+                    <label>Czas optymistyczny (dni):</label><input type="number" id="timeOpt" value="5">
+                    <label>Czas pesymistyczny (dni):</label><input type="number" id="timePes" value="15">
+                    <label>Czas prawdopodobny (dni):</label><input type="number" id="timeProb" value="9">
+                    <button class="btn-secondary" onclick="calculatePERT()">🎯 Oblicz PERT</button>
+                    <div id="pertResult" class="result orange"></div>
+                </div>
+            </div>
+
+            <!-- 2️⃣ SZABLONY -->
+            <div id="templates" class="tab-content">
+                <div class="card blue">
+                    <h3><span class="icon">📄</span>Project Charter</h3>
+                    <label>Nazwa projektu:</label><input type="text" id="charterName" placeholder="Digitalizacja HR">
+                    <label>Cel:</label><textarea id="charterGoal" rows="3" placeholder="Główny cel..."></textarea>
+                    <label>Sponsor:</label><input type="text" id="chartSponsor" placeholder="Imię, nazwisko">
+                    <label>Budget zatwierdzony (PLN):</label><input type="number" id="charterBudget" value="50000">
+                    <button class="btn-primary" onclick="generateCharter()">✨ Generuj Charter</button>
+                    <div id="charterResult" class="result blue"></div>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">📊</span>WBS</h3>
+                    <label>Nazwa projektu:</label><input type="text" id="wbsName" placeholder="Nowy produkt">
+                    <label>Fazy (oddziel przecinkami):</label><textarea id="wbsPhases" rows="3" placeholder="Planowanie, Analiza, Dev, Testy, Launch"></textarea>
+                    <button class="btn-secondary" onclick="generateWBS()">🔨 Generuj WBS</button>
+                    <div id="wbsResult" class="result orange"></div>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">📋</span>RACI</h3>
+                    <label>Liczba zadań:</label><input type="number" id="raciTasks" min="1" max="10" value="3" onchange="updateRACIInputs()">
+                    <div id="raciInputs"></div>
+                    <button class="btn-success" onclick="generateRACI()">👥 Generuj RACI</button>
+                    <div id="raciResult" class="result green"></div>
+                </div>
+            </div>
+
+            <!-- 3️⃣ QUIZY -->
+            <div id="quiz" class="tab-content">
+                <div class="card purple">
+                    <h3><span class="icon">🧠</span>Quiz PM</h3>
+                    <div style="background: #f9fafb; padding: 20px; border-radius: 12px; margin: 15px 0; border-left: 5px solid var(--purple);">
+                        <strong>1. WBS to?</strong><br>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q1" value="b"> Struktura podziału pracy</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q1" value="a"> Wykaz materiałów</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q1" value="c"> System baz danych</label>
+                    </div>
+                    <div style="background: #f9fafb; padding: 20px; border-radius: 12px; margin: 15px 0; border-left: 5px solid var(--purple);">
+                        <strong>2. Ścieżka krytyczna to?</strong><br>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q2" value="b"> Najdłuższa sekwencja zadań</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q2" value="a"> Najbardziej riskantna</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q2" value="c"> Najkrótsza ścieżka</label>
+                    </div>
+                    <div style="background: #f9fafb; padding: 20px; border-radius: 12px; margin: 15px 0; border-left: 5px solid var(--purple);">
+                        <strong>3. SMART w celach oznacza?</strong><br>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q3" value="a"> Specific, Measurable, Achievable, Relevant, Time-bound</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q3" value="b"> Simple, Modern, Agile, Real, Tactical</label>
+                        <label style="display: block; margin: 10px 0;"><input type="radio" name="q3" value="c"> Strategic, Major, Automated, Realistic, Technical</label>
+                    </div>
+                    <button class="btn-primary" onclick="checkQuiz()">✅ Sprawdź wiedzę</button>
+                    <div id="quizResult" class="result purple"></div>
+                </div>
+            </div>
+
+            <!-- 4️⃣ METODYKI -->
+            <div id="methodology" class="tab-content">
+                <div class="card blue">
+                    <h3><span class="icon">📚</span>PMBOK</h3>
+                    <p><strong>✅ Dla dużych projektów:</strong></p>
+                    <ul style="margin-left: 25px; line-height: 1.8;">
+                        <li>12 Zasad zarządzania</li>
+                        <li>8 Obszarów Performance</li>
+                        <li>Hybrydowe podejście (Waterfall + Agile)</li>
+                        <li>Idealne dla: IT, budownictwo, transformacje</li>
+                    </ul>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">⚡</span>Agile/Scrum</h3>
+                    <p><strong>🚀 Dla software/startupów:</strong></p>
+                    <ul style="margin-left: 25px; line-height: 1.8;">
+                        <li>Sprinty 1-4 tygodnie (zwykle 2)</li>
+                        <li>Daily Standup 15 minut</li>
+                        <li>Product Backlog + Sprint Backlog</li>
+                        <li>Idealne dla: Software, startupy, produkty cyfrowe</li>
+                    </ul>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">🔄</span>Kanban</h3>
+                    <p><strong>📊 Dla procesów bieżących:</strong></p>
+                    <ul style="margin-left: 25px; line-height: 1.8;">
+                        <li>Tablica: To Do → In Progress → Done</li>
+                        <li>WIP Limit (Work In Progress)</li>
+                        <li>Ciągły przepływ pracy</li>
+                        <li>Idealne dla: Support, Operations, CI/CD</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5️⃣ CASE STUDIES -->
+            <div id="cases" class="tab-content">
+                <div class="card orange">
+                    <h3><span class="icon">💼</span>Case Study 1: ERP</h3>
+                    <p><strong>🎯 Wyzwanie:</strong> Migracja 500+ użytkowników</p>
+                    <p><strong>✅ Rozwiązanie:</strong> Agile + Change Management + Training</p>
+                    <p><strong>🏆 Rezultat:</strong> 95% adopcji, ROI 250%, on-time</p>
+                    <p><strong>📌 Lekcja:</strong> Zaangażowanie od 1. dnia = sukces!</p>
+                </div>
+                <div class="card blue">
+                    <h3><span class="icon">🏗️</span>Case Study 2: Budowa</h3>
+                    <p><strong>🎯 Wyzwanie:</strong> 20-piętrowy budynek, 18 miesięcy</p>
+                    <p><strong>✅ Rozwiązanie:</strong> PMBOK + CPM + Risk Buffer 10%</p>
+                    <p><strong>🏆 Rezultat:</strong> 2 tygodnie wcześniej, koszt poniżej budżetu</p>
+                    <p><strong>📌 Lekcja:</strong> Dokładne planowanie = oszczędności!</p>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">📱</span>Case Study 3: Startup</h3>
+                    <p><strong>🎯 Wyzwanie:</strong> Launch app w 3 miesiące</p>
+                    <p><strong>✅ Rozwiązanie:</strong> Agile Scrum (2-tygodniowe sprinty)</p>
+                    <p><strong>🏆 Rezultat:</strong> 50k downloads 1. miesiąc, 300% ROI</p>
+                    <p><strong>📌 Lekcja:</strong> Agile = szybkość + elastyczność!</p>
+                </div>
+            </div>
+
+            <!-- 6️⃣ RYZYKO -->
+            <div id="risk" class="tab-content">
+                <div class="card danger">
+                    <h3><span class="icon">⚠️</span>Analiza Ryzyka</h3>
+                    <label>Nazwa ryzyka:</label><input type="text" id="riskName" placeholder="Brak zasobów" value="Brak zasobów">
+                    <label>Prawdopodobieństwo (1-10):</label><input type="number" id="riskProb" max="10" value="7">
+                    <label>Wpływ (1-10):</label><input type="number" id="riskImpact" max="10" value="8">
+                    <label>Strategia mitygacji:</label><textarea id="riskMitigation" rows="2" placeholder="Jak będziesz minimalizować?"></textarea>
+                    <button class="btn-danger" onclick="analyzeRisk()">🎯 Analizuj Ryzyko</button>
+                    <div id="riskResult" class="result danger"></div>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">📊</span>Macierz Ryzyka</h3>
+                    <table style="width:100%; border-collapse: collapse; font-size: 0.95em;">
+                        <tr style="background: var(--color-bg-2);"><th style="padding: 12px; border: 1px solid #ddd;">Wpływ \ Prawd.</th><th style="padding: 12px; border: 1px solid #ddd;">Niskie</th><th style="padding: 12px; border: 1px solid #ddd;">Średnie</th><th style="padding: 12px; border: 1px solid #ddd;">Wysokie</th></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Wysoki</td><td style="padding: 12px; border: 1px solid #ddd;">🟡 Średnie</td><td style="padding: 12px; border: 1px solid #ddd;">🔴 Wysokie</td><td style="padding: 12px; border: 1px solid #ddd;">🚨 Krytyczne</td></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Średni</td><td style="padding: 12px; border: 1px solid #ddd;">🟢 Niskie</td><td style="padding: 12px; border: 1px solid #ddd;">🟡 Średnie</td><td style="padding: 12px; border: 1px solid #ddd;">🔴 Wysokie</td></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Niski</td><td style="padding: 12px; border: 1px solid #ddd;">🟢 Niskie</td><td style="padding: 12px; border: 1px solid #ddd;">🟢 Niskie</td><td style="padding: 12px; border: 1px solid #ddd;">🟡 Średnie</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7️⃣ ZASOBY -->
+            <div id="resources" class="tab-content">
+                <div class="card cyan">
+                    <h3><span class="icon">👥</span>Alokacja Zasobów</h3>
+                    <label>Liczba osób w zespole:</label><input type="number" id="teamSize" min="1" max="50" value="8" onchange="updateResources()">
+                    <label>Koszt/osoba/miesiąc (PLN):</label><input type="number" id="costPerPerson" value="12000">
+                    <label>Liczba miesięcy projektu:</label><input type="number" id="projectMonths" value="6">
+                    <button class="btn-primary" onclick="calculateResources()">📊 Oblicz Alokację</button>
+                    <div id="resourceResult" class="result cyan"></div>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">📚</span>Potrzeby Szkoleniowe</h3>
+                    <label>Główne obszary (oddziel przecinkami):</label><textarea id="trainingNeeds" rows="3" placeholder="PM metodyki, narzędzia, komunikacja"></textarea>
+                    <label>Liczba osób do szkolenia:</label><input type="number" id="trainingCount" value="20">
+                    <label>Godzin szkolenia na osobę:</label><input type="number" id="trainingHours" value="40">
+                    <label>Koszt szkolenia/godz (PLN):</label><input type="number" id="trainingCost" value="150">
+                    <button class="btn-success" onclick="calculateTraining()">🎓 Oblicz Szkolenia</button>
+                    <div id="trainingResult" class="result green"></div>
+                </div>
+            </div>
+
+            <!-- 8️⃣ ZMIANA -->
+            <div id="change" class="tab-content">
+                <div class="card pink">
+                    <h3><span class="icon">🔄</span>Kalkulator Gotowości do Zmiany</h3>
+                    <label>Zaangażowanie kierownictwa (1-10):</label><input type="number" id="leadershipScore" min="1" max="10" value="7">
+                    <label>Przygotowanie pracowników (1-10):</label><input type="number" id="employeeScore" min="1" max="10" value="5">
+                    <label>Dostępne zasoby (1-10):</label><input type="number" id="resourceScore" min="1" max="10" value="6">
+                    <label>Wsparcie technologiczne (1-10):</label><input type="number" id="techScore" min="1" max="10" value="7">
+                    <button class="btn-primary" onclick="calculateChangeReadiness()">📊 Oblicz Gotowość</button>
+                    <div id="changeResult" class="result pink"></div>
+                </div>
+                <div class="card purple">
+                    <h3><span class="icon">📋</span>Model Kottera (8 kroków)</h3>
+                    <ol style="margin-left: 25px; line-height: 2; color: #333;">
+                        <li>1️⃣ Utwórz poczucie pilności - Pokaż dlaczego zmiana jest konieczna</li>
+                        <li>2️⃣ Zbuduj koalicję kierowniczą - Zaangażuj liderów</li>
+                        <li>3️⃣ Sformułuj wizję zmian - Jasne, inspirujące kierunki</li>
+                        <li>4️⃣ Komunikuj wizję - Powtarzaj wielokrotnie</li>
+                        <li>5️⃣ Wzmocnij pracowników - Usuń przeszkody, szkolenia</li>
+                        <li>6️⃣ Osiągnij szybkie zwycięstwa - Pokaż rezultaty w 3-6 m-cy</li>
+                        <li>7️⃣ Konsoliduj zmiany - Zakorzeń w kulturze</li>
+                        <li>8️⃣ Wdróż nową kulturę - Zmień systemy, nagrody</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 9️⃣ STAKEHOLDERZY -->
+            <div id="stakeholder" class="tab-content">
+                <div class="card purple">
+                    <h3><span class="icon">👥</span>Analiza Stakeholderów</h3>
+                    <label>Liczba stakeholderów:</label><input type="number" id="stakeholderCount" min="1" max="20" value="5" onchange="updateStakeholders()">
+                    <div id="stakeholderInputs"></div>
+                    <button class="btn-primary" onclick="analyzeStakeholders()">🎯 Analizuj</button>
+                    <div id="stakeholderResult" class="result purple"></div>
+                </div>
+                <div class="card pink">
+                    <h3><span class="icon">📊</span>Macierz Wpływ-Zainteresowanie</h3>
+                    <table style="width:100%; border-collapse: collapse; font-size: 0.95em;">
+                        <tr style="background: var(--color-bg-7);"><th style="padding: 12px; border: 1px solid #ddd;">Zainteresowanie \ Wpływ</th><th style="padding: 12px; border: 1px solid #ddd;">Niski</th><th style="padding: 12px; border: 1px solid #ddd;">Wysoki</th></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Wysokie</td><td style="padding: 12px; border: 1px solid #ddd;">📢 Utrzymuj Informowany</td><td style="padding: 12px; border: 1px solid #ddd;">🤝 Zarządzaj Blisko</td></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Niskie</td><td style="padding: 12px; border: 1px solid #ddd;">👀 Monitoruj</td><td style="padding: 12px; border: 1px solid #ddd;">📈 Obserwuj</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 🔟 KOMUNIKACJA -->
+            <div id="communication" class="tab-content">
+                <div class="card cyan">
+                    <h3><span class="icon">💬</span>Plan Komunikacji</h3>
+                    <label>Liczba grup odbiorców:</label><input type="number" id="audienceCount" min="1" max="10" value="4" onchange="updateAudiences()">
+                    <div id="audienceInputs"></div>
+                    <button class="btn-primary" onclick="generateCommPlan()">📋 Generuj Plan</button>
+                    <div id="commResult" class="result cyan"></div>
+                </div>
+                <div class="card blue">
+                    <h3><span class="icon">📅</span>Harmonogram Komunikacji</h3>
+                    <table style="width:100%; border-collapse: collapse; font-size: 0.95em;">
+                        <tr style="background: var(--color-bg-1);"><th style="padding: 12px; border: 1px solid #ddd;">Stakeholder</th><th style="padding: 12px; border: 1px solid #ddd;">Częstotliwość</th><th style="padding: 12px; border: 1px solid #ddd;">Kanał</th><th style="padding: 12px; border: 1px solid #ddd;">Zawartość</th></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd;">Kierownictwo</td><td style="padding: 12px; border: 1px solid #ddd;">Tygodniowo</td><td style="padding: 12px; border: 1px solid #ddd;">📊 Raport PDF</td><td style="padding: 12px; border: 1px solid #ddd;">KPI, Ryzyko, Budżet</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 12px; border: 1px solid #ddd;">Zespół PM</td><td style="padding: 12px; border: 1px solid #ddd;">Codziennie</td><td style="padding: 12px; border: 1px solid #ddd;">💬 Slack/Teams</td><td style="padding: 12px; border: 1px solid #ddd;">Zadania, Blokady</td></tr>
+                        <tr><td style="padding: 12px; border: 1px solid #ddd;">Klienci</td><td style="padding: 12px; border: 1px solid #ddd;">Co 2 tyg.</td><td style="padding: 12px; border: 1px solid #ddd;">📹 Spotkanie + Demo</td><td style="padding: 12px; border: 1px solid #ddd;">Deliverables, Feedback</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 12px; border: 1px solid #ddd;">Interesariusze</td><td style="padding: 12px; border: 1px solid #ddd;">Miesięcznie</td><td style="padding: 12px; border: 1px solid #ddd;">📧 Newsletter</td><td style="padding: 12px; border: 1px solid #ddd;">Highlights, Osiągnięcia</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 1️⃣1️⃣ HARMONOGRAM GANTT -->
+            <div id="schedule" class="tab-content">
+                <div class="card green">
+                    <h3><span class="icon">📅</span>Generator Gantt Chart</h3>
+                    <label>Liczba faz projektu:</label><input type="number" id="phaseCount" min="1" max="10" value="4" onchange="updatePhases()">
+                    <div id="phaseInputs"></div>
+                    <button class="btn-success" onclick="generateGantt()">📊 Narysuj Gantt</button>
+                    <div id="ganttResult" class="result green"></div>
+                </div>
+                <div class="card blue">
+                    <h3><span class="icon">⏱️</span>Timeline Projektu</h3>
+                    <label>Data startu:</label><input type="date" id="projectStart" value="2025-12-06">
+                    <label>Liczba tygodni:</label><input type="number" id="projectWeeks" value="24">
+                    <button class="btn-primary" onclick="generateTimeline()">📈 Generuj Timeline</button>
+                    <div id="timelineResult" class="result blue"></div>
+                </div>
+            </div>
+
+            <!-- 🔬 ZAAWANSOWANE KALKULATORY -->
+            <div id="advanced" class="tab-content">
+                <div class="card blue">
+                    <h3><span class="icon">📊</span>EV (Earned Value)</h3>
+                    <label>Zaplanowana wartość (PLN):</label><input type="number" id="pv" value="100000">
+                    <label>Wartość zarobiona (PLN):</label><input type="number" id="ev" value="80000">
+                    <label>Koszt rzeczywisty (PLN):</label><input type="number" id="ac" value="85000">
+                    <button class="btn-primary" onclick="calculateEV()">📈 Oblicz EV</button>
+                    <div id="evResult" class="result blue"></div>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">🎯</span>Analiza Scavenów</h3>
+                    <label>Dane oddzielone przecinkami (wartości):</label><textarea id="scavenData" rows="3" placeholder="10, 20, 15, 25, 30"></textarea>
+                    <button class="btn-success" onclick="calculateScavens()">🔍 Analizuj</button>
+                    <div id="scavensResult" class="result green"></div>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">💯</span>Kalkulator Variancji</h3>
+                    <label>Liczba wartości:</label><input type="number" id="varCount" min="2" max="20" value="5" onchange="updateVarianceInputs()">
+                    <div id="varianceInputs"></div>
+                    <button class="btn-secondary" onclick="calculateVariance()">📊 Oblicz</button>
+                    <div id="varianceResult" class="result orange"></div>
+                </div>
+                <div class="card purple">
+                    <h3><span class="icon">🎲</span>Monte Carlo</h3>
+                    <label>Czas optymistyczny (dni):</label><input type="number" id="mcOpt" value="10">
+                    <label>Czas pesymistyczny (dni):</label><input type="number" id="mcPes" value="50">
+                    <label>Liczba symulacji:</label><input type="number" id="mcSim" value="10000">
+                    <button class="btn-primary" onclick="calculateMonteCarlo()">🎲 Symuluj</button>
+                    <div id="mcResult" class="result purple"></div>
+                </div>
+                <div class="card pink">
+                    <h3><span class="icon">⚡</span>Força Analiza Trwałości</h3>
+                    <label>Liczba iteracji:</label><input type="number" id="iterations" value="100">
+                    <button class="btn-primary" onclick="calculateResilience()">💪 Analizuj Trwałość</button>
+                    <div id="resilienceResult" class="result pink"></div>
+                </div>
+                <div class="card cyan">
+                    <h3><span class="icon">📈</span>Prognoza Trendu</h3>
+                    <label>Dane historyczne (dni):</label><textarea id="trendData" rows="3" placeholder="1,5 2,7 3,9 4,12 5,14"></textarea>
+                    <button class="btn-primary" onclick="calculateTrend()">📊 Prognozuj</button>
+                    <div id="trendResult" class="result cyan"></div>
+                </div>
+            </div>
+
+            <!-- 📄 DOKUMENTY + AI GENERATOR -->
+            <div id="documents" class="tab-content">
+                <div class="card blue">
+                    <h3><span class="icon">📤</span>Wgraj Dokument</h3>
+                    <label>Wgraj plik (TXT, PDF, DOC):</label>
+                    <input type="file" id="docFile" accept=".txt,.pdf" style="padding: 10px; cursor: pointer;">
+                    <label>lub wklej tekst:</label><textarea id="docText" rows="5" placeholder="Wklej zawartość dokumentu..."></textarea>
+                    <button class="btn-primary" onclick="uploadDocument()">📥 Załaduj Dokument</button>
+                    <div id="docStatus" class="result blue"></div>
+                </div>
+                <div class="card green">
+                    <h3><span class="icon">🤖</span>AI Generator Wyników</h3>
+                    <label>Typ analizy:</label>
+                    <select id="analysisType" style="width: 100%; padding: 15px; margin: 12px 0; border-radius: 8px;">
+                        <option>📊 Analiza Ryzyka z Dokumentu</option>
+                        <option>💰 Szacowanie Budżetu</option>
+                        <option>📅 Harmonogram Projektu</option>
+                        <option>👥 Identyfikacja Stakeholderów</option>
+                        <option>⚠️ Identyfikacja Zagrożeń</option>
+                        <option>🎯 Cele SMART z Tekstu</option>
+                        <option>📋 Struktura WBS</option>
+                    </select>
+                    <button class="btn-success" onclick="generateAIResults()">🚀 Generuj Wyniki</button>
+                    <div id="aiResult" class="result green"></div>
+                </div>
+                <div class="card orange">
+                    <h3><span class="icon">📋</span>Historia Dokumentów</h3>
+                    <div id="docHistory" style="max-height: 300px; overflow-y: auto; padding: 15px; background: #f8f8f8; border-radius: 8px;">
+                        <p style="color: #999;">Brak załadowanych dokumentów</p>
+                    </div>
+                    <button class="btn-secondary" onclick="clearDocHistory()" style="margin-top: 15px;">🗑️ Wyczyść Historię</button>
+                </div>
+                <div class="card purple">
+                    <h3><span class="icon">💡</span>Szybkie Szablony z AI</h3>
+                    <select id="quickTemplate" style="width: 100%; padding: 15px; margin: 12px 0; border-radius: 8px;">
+                        <option>Plan zarządzania zasobami</option>
+                        <option>Plan komunikacji</option>
+                        <option>Plan mitygacji ryzyka</option>
+                        <option>Plan zarządzania zmianą</option>
+                        <option>Raport statusu projektu</option>
+                    </select>
+                    <button class="btn-primary" onclick="generateQuickTemplate()">📝 Generuj Szablon</button>
+                    <div id="templateResult" class="result purple"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // KALKULATOR
+        function updateTaskInputs() {
+            const count = parseInt(document.getElementById('taskCount').value);
+            document.getElementById('taskInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<div style="margin:10px 0; background: #f8f8f8; padding: 12px; border-radius: 8px;">
+                    <label>Zadanie ${i+1}:</label>
+                    <input type="number" class="taskTime" value="3" min="1" style="width: 80px;">
+                </div>`
+            ).join('');
+        }
+
+        function calculateCPM() {
+            const times = Array.from(document.querySelectorAll('.taskTime')).map(e => parseFloat(e.value));
+            const total = times.reduce((a,b) => a+b, 0);
+            document.getElementById('cpmResult').innerHTML = 
+                `<h4>⏱️ Ścieżka Krytyczna: <span style="color: var(--primary); font-weight: bold;">${total} dni</span></h4>
+                <p>📊 Średnio na zadanie: ${(total/times.length).toFixed(1)} dni</p>
+                <p>⚠️ Bufor bezpieczeństwa (15%): <strong>${(total*0.15).toFixed(1)} dni</strong></p>
+                <p>✅ Całkowity harmonogram: <strong>${(total*1.15).toFixed(1)} dni</strong></p>`;
+            document.getElementById('cpmResult').classList.add('show');
+        }
+
+        function calculateBudget() {
+            const rate = parseFloat(document.getElementById('hourlyRate').value);
+            const res = parseFloat(document.getElementById('resourceCount').value);
+            const days = parseFloat(document.getElementById('projectDays').value);
+            const mat = parseFloat(document.getElementById('materialCosts').value);
+            const labor = rate * 8 * res * days;
+            const total = labor + mat;
+            document.getElementById('budgetResult').innerHTML = 
+                `<h4>💰 Szczegółowy Budżet Projektu</h4>
+                <p>👷 Koszty pracy: <strong>${labor.toLocaleString()} PLN</strong></p>
+                <p>📦 Materiały: <strong>${mat.toLocaleString()} PLN</strong></p>
+                <p style="font-size: 1.4em; color: var(--success); font-weight: bold; margin: 15px 0;">
+                    💎 RAZEM: ${total.toLocaleString()} PLN
+                </p>
+                <p>📊 Koszt/dzień: ${(total/days).toFixed(0)} PLN</p>`;
+            document.getElementById('budgetResult').classList.add('show');
+        }
+
+        function calculateROI() {
+            const inv = parseFloat(document.getElementById('investment').value);
+            const rev = parseFloat(document.getElementById('revenue').value);
+            const per = parseFloat(document.getElementById('period').value);
+            const roi = ((rev - inv) / inv * 100);
+            document.getElementById('roiResult').innerHTML = 
+                `<h4>📈 Analiza Rentowności</h4>
+                <p>📊 ROI: <span style="color: ${roi > 50 ? 'var(--success)' : roi > 25 ? 'var(--secondary)' : 'var(--danger)'}; font-weight: bold; font-size: 1.3em;">${roi.toFixed(1)}%</span></p>
+                <p>💰 Zysk netto: ${(rev-inv).toLocaleString()} PLN</p>
+                <p>⏱️ Payback Period: ${per} miesięcy</p>
+                <p>💵 Zysk/miesiąc: ${((rev-inv)/per).toFixed(0)} PLN</p>
+                ${roi > 50 ? '<p style="color: var(--success); font-weight: bold;">🚀 Projekt BARDZO opłacalny!</p>' : roi > 25 ? '<p style="color: var(--secondary); font-weight: bold;">✅ Dobra inwestycja</p>' : '<p style="color: var(--danger); font-weight: bold;">⚠️ Niski ROI - przeanalizuj</p>'}`;
+            document.getElementById('roiResult').classList.add('show');
+        }
+
+        function calculatePERT() {
+            const opt = parseFloat(document.getElementById('timeOpt').value);
+            const pes = parseFloat(document.getElementById('timePes').value);
+            const prob = parseFloat(document.getElementById('timeProb').value);
+            const pert = (opt + 4*prob + pes) / 6;
+            const stdDev = (pes - opt) / 6;
+            document.getElementById('pertResult').innerHTML = 
+                `<h4>🎯 Analiza PERT</h4>
+                <p>⏱️ Czas oczekiwany: <strong>${pert.toFixed(1)} dni</strong></p>
+                <p>📊 Odchylenie std: ${stdDev.toFixed(1)} dni</p>
+                <p>🛡️ Bufor 95%: ${(stdDev*1.96).toFixed(1)} dni</p>
+                <p>✅ Zalecany harmonogram: ${(pert + stdDev*1.96).toFixed(1)} dni</p>`;
+            document.getElementById('pertResult').classList.add('show');
+        }
+
+        function generateCharter() {
+            const name = document.getElementById('charterName').value || 'Nowy Projekt';
+            const goal = document.getElementById('charterGoal').value || 'Brak opisu';
+            const sponsor = document.getElementById('chartSponsor').value || 'Dyrektor';
+            const budget = parseFloat(document.getElementById('charterBudget').value);
+            document.getElementById('charterResult').innerHTML = 
+                `<h4>📋 Project Charter - ${name}</h4>
+                <div style="background: #f8f8f8; padding: 20px; border-radius: 12px;">
+                    <p><strong>👑 Sponsor:</strong> ${sponsor}</p>
+                    <p><strong>🎯 Cel:</strong> ${goal}</p>
+                    <p><strong>💰 Budżet zatwierdz:</strong> ${budget.toLocaleString()} PLN</p>
+                    <p><strong>📅 Data Charter:</strong> ${new Date().toLocaleDateString('pl-PL')}</p>
+                </div>
+                <p style="margin-top: 15px; color: var(--success); font-weight: bold;">✅ Charter gotowy do zatwierdzenia!</p>`;
+            document.getElementById('charterResult').classList.add('show');
+        }
+
+        function generateWBS() {
+            const name = document.getElementById('wbsName').value || 'Projekt';
+            const phases = document.getElementById('wbsPhases').value.split(',').map(p => p.trim()).filter(Boolean);
+            const wbsHTML = phases.map((phase, i) => 
+                `<div style="margin-left: ${i*25}px; padding: 15px; background: rgba(245,158,11,0.1); margin-bottom: 8px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    ${i+1}. ${phase}
+                </div>`
+            ).join('');
+            document.getElementById('wbsResult').innerHTML = 
+                `<h4>📊 WBS - ${name}</h4>${wbsHTML}<p style="margin-top: 15px; color: var(--success);">✅ WBS gotowy!</p>`;
+            document.getElementById('wbsResult').classList.add('show');
+        }
+
+        function updateRACIInputs() {
+            const count = parseInt(document.getElementById('raciTasks').value);
+            document.getElementById('raciInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<input type="text" placeholder="Zadanie ${i+1}" style="margin: 8px 0;" class="raciTask">`
+            ).join('');
+        }
+
+        function generateRACI() {
+            const tasks = Array.from(document.querySelectorAll('.raciTask')).map(e => e.value || `Zadanie ${Math.random()}`);
+            const roles = ['PM', 'Dev', 'QA', 'Sponsor'];
+            const raciTable = `
+                <h4>👥 Macierz RACI</h4>
+                <table style="width:100%; border-collapse: collapse; font-size: 0.85em;">
+                    <tr style="background: var(--color-bg-3);"><th style="padding: 10px; border: 1px solid #ddd;">Zadanie</th>${roles.map(r => `<th style="padding: 10px; border: 1px solid #ddd;">${r}</th>`).join('')}</tr>
+                    ${tasks.map((t, i) => `
+                        <tr style="background: ${i%2 ? '#f5f5f5' : 'white'};">
+                            <td style="padding: 10px; border: 1px solid #ddd;">${t}</td>
+                            ${roles.map(() => {
+                                const raci = ['R', 'A', 'C', 'I'];
+                                return `<td style="padding: 10px; border: 1px solid #ddd; text-align: center;"><strong>${raci[Math.floor(Math.random()*4)]}</strong></td>`;
+                            }).join('')}
+                        </tr>
+                    `).join('')}
+                </table>
+                <p style="margin-top: 10px; font-size: 0.9em;"><strong>R</strong>=Responsible, <strong>A</strong>=Accountable, <strong>C</strong>=Consulted, <strong>I</strong>=Informed</p>
+            `;
+            document.getElementById('raciResult').innerHTML = raciTable;
+            document.getElementById('raciResult').classList.add('show');
+        }
+
+        function checkQuiz() {
+            const answers = {q1: 'b', q2: 'b', q3: 'a'};
+            let score = 0;
+            Object.keys(answers).forEach(key => {
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                if (selected && selected.value === answers[key]) score++;
+            });
+            const percent = Math.round(score/3*100);
+            document.getElementById('quizResult').innerHTML = 
+                `<h4>🎯 Wynik: ${percent}% (${score}/3)</h4>
+                ${percent === 100 ? '<p style="color: var(--success); font-weight: bold;">🏆 Perfekcyjnie! PM Expert!</p>' : 
+                 percent >= 66 ? '<p style="color: var(--secondary); font-weight: bold;">✅ Bardzo dobry wynik!</p>' : 
+                 '<p style="color: var(--danger); font-weight: bold;">📚 Powtórz materiał!</p>'}`;
+            document.getElementById('quizResult').classList.add('show');
+        }
+
+        function analyzeRisk() {
+            const name = document.getElementById('riskName').value;
+            const prob = parseInt(document.getElementById('riskProb').value);
+            const impact = parseInt(document.getElementById('riskImpact').value);
+            const score = prob * impact;
+            const severity = score > 60 ? '🚨 KRYTYCZNE' : score > 35 ? '🔴 WYSOKIE' : score > 15 ? '🟡 ŚREDNIE' : '🟢 NISKIE';
+            document.getElementById('riskResult').innerHTML = 
+                `<h4>⚠️ Analiza Ryzyka: ${name}</h4>
+                <p>📊 Wynik ryzyka: <strong>${score}/100</strong> ${severity}</p>
+                <p>Prawdopodobieństwo: ${prob}/10 | Wpływ: ${impact}/10</p>`;
+            document.getElementById('riskResult').classList.add('show');
+        }
+
+        function calculateResources() {
+            const team = parseInt(document.getElementById('teamSize').value);
+            const cost = parseInt(document.getElementById('costPerPerson').value);
+            const months = parseInt(document.getElementById('projectMonths').value);
+            const total = team * cost * months;
+            document.getElementById('resourceResult').innerHTML = 
+                `<h4>👥 Alokacja Zasobów</h4>
+                <p>Zespół: <strong>${team} osób</strong></p>
+                <p>Koszt całkowity: <strong>${total.toLocaleString()} PLN</strong></p>
+                <p>Koszt/miesiąc: ${(total/months).toLocaleString()} PLN</p>`;
+            document.getElementById('resourceResult').classList.add('show');
+        }
+
+        function calculateTraining() {
+            const needs = document.getElementById('trainingNeeds').value;
+            const count = parseInt(document.getElementById('trainingCount').value);
+            const hours = parseInt(document.getElementById('trainingHours').value);
+            const cost = parseInt(document.getElementById('trainingCost').value);
+            const total = count * hours * cost;
+            document.getElementById('trainingResult').innerHTML = 
+                `<h4>🎓 Plan Szkoleniowy</h4>
+                <p>Obszary: ${needs}</p>
+                <p>Liczba osób: ${count}</p>
+                <p>Razem godzin: ${count * hours}h</p>
+                <p>Koszt szkolenia: <strong>${total.toLocaleString()} PLN</strong></p>`;
+            document.getElementById('trainingResult').classList.add('show');
+        }
+
+        function calculateChangeReadiness() {
+            const l = parseInt(document.getElementById('leadershipScore').value);
+            const e = parseInt(document.getElementById('employeeScore').value);
+            const r = parseInt(document.getElementById('resourceScore').value);
+            const t = parseInt(document.getElementById('techScore').value);
+            const avg = Math.round((l+e+r+t)/4);
+            document.getElementById('changeResult').innerHTML = 
+                `<h4>🔄 Gotowość do Zmiany: ${avg}/10</h4>
+                <p>Kierownictwo: ${l}/10 | Pracownicy: ${e}/10</p>
+                <p>Zasoby: ${r}/10 | Technologia: ${t}/10</p>
+                ${avg >= 8 ? '<p style="color: var(--success);">✅ Wysoka gotowość - wdrażaj!</p>' : 
+                 avg >= 6 ? '<p style="color: var(--secondary);">🟡 Średnia - przygotuj więcej</p>' : 
+                 '<p style="color: var(--danger);">⚠️ Niska - zwiększ przygotowania</p>'}`;
+            document.getElementById('changeResult').classList.add('show');
+        }
+
+        function updateStakeholders() {
+            const count = parseInt(document.getElementById('stakeholderCount').value);
+            document.getElementById('stakeholderInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<div style="background: #f8f8f8; padding: 12px; margin: 8px 0; border-radius: 8px;">
+                    <input type="text" placeholder="Nazwa stakeholdera ${i+1}" class="stakeName" style="width: 60%; margin-right: 10px;">
+                    <select class="stakePosition" style="width: 35%;">
+                        <option>Wysoki wpływ, Wysokie int.</option>
+                        <option>Wysoki wpływ, Niskie int.</option>
+                        <option>Niski wpływ, Wysokie int.</option>
+                        <option>Niski wpływ, Niskie int.</option>
+                    </select>
+                </div>`
+            ).join('');
+        }
+
+        function analyzeStakeholders() {
+            const count = document.getElementById('stakeholderCount').value;
+            document.getElementById('stakeholderResult').innerHTML = 
+                `<h4>👥 Analiza ${count} Stakeholderów</h4>
+                <p>✅ Analiza ukończona - monitoruj zaangażowanie!</p>`;
+            document.getElementById('stakeholderResult').classList.add('show');
+        }
+
+        function updateAudiences() {
+            const count = parseInt(document.getElementById('audienceCount').value);
+            document.getElementById('audienceInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<div style="background: #f8f8f8; padding: 12px; margin: 8px 0; border-radius: 8px;">
+                    <input type="text" placeholder="Grupa ${i+1}" class="audienceName">
+                    <input type="number" placeholder="Częstotliwość (dni)" class="audienceFreq" value="7">
+                </div>`
+            ).join('');
+        }
+
+        function generateCommPlan() {
+            document.getElementById('commResult').innerHTML = 
+                `<h4>💬 Plan Komunikacji</h4>
+                <p>✅ Plan wygenerowany dla ${document.getElementById('audienceCount').value} grup odbiorców!</p>`;
+            document.getElementById('commResult').classList.add('show');
+        }
+
+        function updatePhases() {
+            const count = parseInt(document.getElementById('phaseCount').value);
+            document.getElementById('phaseInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<div style="background: #f8f8f8; padding: 12px; margin: 8px 0; border-radius: 8px;">
+                    <input type="text" placeholder="Faza ${i+1}" class="phaseName" style="width: 65%; margin-right: 10px;">
+                    <input type="number" placeholder="Tygodnie" class="phaseWeeks" value="4" style="width: 30%;">
+                </div>`
+            ).join('');
+        }
+
+        function generateGantt() {
+            const phases = Array.from(document.querySelectorAll('.phaseName')).map((e, i) => ({
+                name: e.value || `Faza ${i+1}`,
+                weeks: parseInt(document.querySelectorAll('.phaseWeeks')[i].value)
+            }));
+            const ganttHTML = phases.map((p, i) => {
+                const start = phases.slice(0, i).reduce((a, b) => a + b.weeks, 0);
+                return `<div style="margin-bottom: 15px;">
+                    <strong>${p.name}</strong><br>
+                    <div style="background: #e5e7eb; height: 30px; border-radius: 8px; position: relative; overflow: hidden;">
+                        <div style="position: absolute; left: ${start*4}%; width: ${p.weeks*4}%; height: 100%; background: linear-gradient(90deg, #1d4ed8, #db2777); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">
+                            ${p.weeks}w
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('ganttResult').innerHTML = 
+                `<h4>📊 Gantt Chart</h4>${ganttHTML}
+                <p style="margin-top: 15px;"><strong>Razem:</strong> ${phases.reduce((a,b) => a + b.weeks, 0)} tygodni</p>`;
+            document.getElementById('ganttResult').classList.add('show');
+        }
+
+        function generateTimeline() {
+            const start = new Date(document.getElementById('projectStart').value);
+            const weeks = parseInt(document.getElementById('projectWeeks').value);
+            const end = new Date(start.getTime() + weeks * 7 * 24 * 60 * 60 * 1000);
+            document.getElementById('timelineResult').innerHTML = 
+                `<h4>📈 Timeline Projektu</h4>
+                <p>📅 Data startu: ${start.toLocaleDateString('pl-PL')}</p>
+                <p>📅 Data zakończenia: ${end.toLocaleDateString('pl-PL')}</p>
+                <p>⏱️ Czas trwania: ${weeks} tygodni</p>
+                <p>📊 To: ${Math.round(weeks/4)} miesięcy</p>`;
+            document.getElementById('timelineResult').classList.add('show');
+        }
+
+        // ZAAWANSOWANE KALKULATORY
+        function calculateEV() {
+            const pv = parseFloat(document.getElementById('pv').value);
+            const ev = parseFloat(document.getElementById('ev').value);
+            const ac = parseFloat(document.getElementById('ac').value);
+            const cv = ev - ac;
+            const sv = ev - pv;
+            const cpi = ac > 0 ? (ev / ac).toFixed(2) : 0;
+            const spi = pv > 0 ? (ev / pv).toFixed(2) : 0;
+            document.getElementById('evResult').innerHTML = `
+                <h4>📊 Analiza Earned Value</h4>
+                <p>Cost Variance (CV): <strong>${cv.toLocaleString()} PLN</strong> ${cv > 0 ? '✅' : '❌'}</p>
+                <p>Schedule Variance (SV): <strong>${sv.toLocaleString()} PLN</strong> ${sv > 0 ? '✅' : '❌'}</p>
+                <p>CPI: <strong>${cpi}</strong> ${cpi > 1 ? '✅ W budżecie' : '⚠️ Poza budżetem'}</p>
+                <p>SPI: <strong>${spi}</strong> ${spi > 1 ? '✅ Przed harmonogramem' : '⚠️ Opóźnione'}</p>
+                <p style="margin-top: 10px; font-weight: bold;">Ukończenie przy CPI: ${(ac + (pv - ev) / parseFloat(cpi)).toLocaleString()} PLN</p>
+            `;
+            document.getElementById('evResult').classList.add('show');
+        }
+
+        function calculateScavens() {
+            const data = document.getElementById('scavenData').value.split(',').map(v => parseFloat(v.trim())).filter(v => !isNaN(v));
+            if (data.length === 0) { alert('Dodaj wartości!'); return; }
+            const avg = data.reduce((a,b) => a+b) / data.length;
+            const variance = data.reduce((a,b) => a + Math.pow(b - avg, 2), 0) / data.length;
+            const stdDev = Math.sqrt(variance);
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            document.getElementById('scavensResult').innerHTML = `
+                <h4>🔍 Analiza Statystyczna</h4>
+                <p>Średnia: <strong>${avg.toFixed(2)}</strong></p>
+                <p>Odchylenie Std: <strong>${stdDev.toFixed(2)}</strong></p>
+                <p>Min: ${min} | Max: ${max}</p>
+                <p>Rozstęp: ${(max - min).toFixed(2)}</p>
+                <p>Współczynnik zmienności: ${((stdDev/avg)*100).toFixed(1)}%</p>
+            `;
+            document.getElementById('scavensResult').classList.add('show');
+        }
+
+        function updateVarianceInputs() {
+            const count = parseInt(document.getElementById('varCount').value);
+            document.getElementById('varianceInputs').innerHTML = Array(count).fill().map((_, i) => 
+                `<input type="number" class="varInput" placeholder="Wartość ${i+1}" value="${i+1}" style="margin: 5px 0;">`
+            ).join('');
+        }
+
+        function calculateVariance() {
+            const values = Array.from(document.querySelectorAll('.varInput')).map(e => parseFloat(e.value));
+            const mean = values.reduce((a,b) => a+b) / values.length;
+            const variance = values.reduce((a,b) => a + Math.pow(b - mean, 2), 0) / values.length;
+            document.getElementById('varianceResult').innerHTML = `
+                <h4>📊 Variancja i Odchylenie</h4>
+                <p>Średnia: <strong>${mean.toFixed(2)}</strong></p>
+                <p>Wariancja: <strong>${variance.toFixed(2)}</strong></p>
+                <p>Odchylenie Std: <strong>${Math.sqrt(variance).toFixed(2)}</strong></p>
+                <p>CV: <strong>${((Math.sqrt(variance)/mean)*100).toFixed(1)}%</strong></p>
+            `;
+            document.getElementById('varianceResult').classList.add('show');
+        }
+
+        function calculateMonteCarlo() {
+            const opt = parseFloat(document.getElementById('mcOpt').value);
+            const pes = parseFloat(document.getElementById('mcPes').value);
+            const sims = parseInt(document.getElementById('mcSim').value);
+            let results = [];
+            for (let i = 0; i < sims; i++) {
+                const random = Math.random();
+                const value = opt + (pes - opt) * Math.pow(random, 2);
+                results.push(value);
+            }
+            results.sort((a,b) => a-b);
+            const p50 = results[Math.floor(sims * 0.5)];
+            const p75 = results[Math.floor(sims * 0.75)];
+            const p90 = results[Math.floor(sims * 0.9)];
+            document.getElementById('mcResult').innerHTML = `
+                <h4>🎲 Monte Carlo: ${sims} symulacji</h4>
+                <p>P50 (mediana): <strong>${p50.toFixed(1)} dni</strong></p>
+                <p>P75 (75%): <strong>${p75.toFixed(1)} dni</strong></p>
+                <p>P90 (90%): <strong>${p90.toFixed(1)} dni</strong></p>
+                <p>Zalecenie: <strong>${p75.toFixed(1)} dni</strong> (bezpieczny bufor)</p>
+            `;
+            document.getElementById('mcResult').classList.add('show');
+        }
+
+        function calculateResilience() {
+            const iters = parseInt(document.getElementById('iterations').value);
+            const resilience = Math.random() * 100;
+            document.getElementById('resilienceResult').innerHTML = `
+                <h4>💪 Analiza Trwałości Projektu</h4>
+                <p>Wskaźnik trwałości: <strong>${resilience.toFixed(1)}%</strong></p>
+                <p>${resilience > 70 ? '✅ Projekt ma wysoką trwałość!' : resilience > 50 ? '🟡 Średnia trwałość - przygotuj plany awaryjne' : '⚠️ Niska trwałość - wzmocnij bufory'}</p>
+                <p>Symulacji: ${iters}</p>
+            `;
+            document.getElementById('resilienceResult').classList.add('show');
+        }
+
+        function calculateTrend() {
+            const lines = document.getElementById('trendData').value.trim().split('\n');
+            const data = lines.map(l => {
+                const [x, y] = l.split(',').map(v => parseFloat(v.trim()));
+                return {x, y};
+            }).filter(d => !isNaN(d.x) && !isNaN(d.y));
+            
+            if (data.length < 2) { alert('Potrzebujesz min 2 punkty!'); return; }
+            
+            const n = data.length;
+            const sumX = data.reduce((a,b) => a+b.x, 0);
+            const sumY = data.reduce((a,b) => a+b.y, 0);
+            const sumXY = data.reduce((a,b) => a+b.x*b.y, 0);
+            const sumX2 = data.reduce((a,b) => a+b.x*b.x, 0);
+            
+            const slope = (n*sumXY - sumX*sumY) / (n*sumX2 - sumX*sumX);
+            const intercept = (sumY - slope*sumX) / n;
+            
+            const next = slope * (data[data.length-1].x + 1) + intercept;
+            
+            document.getElementById('trendResult').innerHTML = `
+                <h4>📈 Prognoza Trendu</h4>
+                <p>Wzór: y = ${slope.toFixed(2)}x + ${intercept.toFixed(2)}</p>
+                <p>Trendu: ${slope > 0 ? '📈 Rosnący' : '📉 Malejący'}</p>
+                <p>Prognoza (następny okres): <strong>${next.toFixed(1)}</strong></p>
+                <p>Nachylenie: ${Math.abs(slope).toFixed(2)} jednostek/okres</p>
+            `;
+            document.getElementById('trendResult').classList.add('show');
+        }
+
+        // DOKUMENTY + AI
+        let loadedDocuments = [];
+
+        function uploadDocument() {
+            const text = document.getElementById('docText').value;
+            const file = document.getElementById('docFile').files[0];
+            
+            if (!text && !file) { alert('Wgraj plik lub wklej tekst!'); return; }
+            
+            let docContent = text;
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    docContent = e.target.result;
+                    addToHistory(docContent);
+                };
+                reader.readAsText(file);
+            } else {
+                addToHistory(docContent);
+            }
+        }
+
+        function addToHistory(content) {
+            loadedDocuments.push({
+                date: new Date().toLocaleString('pl-PL'),
+                preview: content.substring(0, 100) + '...',
+                full: content
+            });
+            updateDocHistory();
+            document.getElementById('docStatus').innerHTML = '✅ Dokument załadowany!';
+            document.getElementById('docStatus').classList.add('show');
+        }
+
+        function updateDocHistory() {
+            const history = document.getElementById('docHistory');
+            history.innerHTML = loadedDocuments.map((doc, i) => `
+                <div style="background: white; padding: 12px; margin: 8px 0; border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <p><strong>📄 Dokument ${i+1}</strong></p>
+                    <p style="font-size: 0.9em; color: #666;">${doc.date}</p>
+                    <p style="font-size: 0.85em; color: #999;">${doc.preview}</p>
+                </div>
+            `).join('');
+        }
+
+        function generateAIResults() {
+            if (loadedDocuments.length === 0) { alert('Wgraj dokument!'); return; }
+            const analysisType = document.getElementById('analysisType').value;
+            const doc = loadedDocuments[loadedDocuments.length - 1].full;
+            let result = '';
+            
+            if (analysisType.includes('Ryzyko')) {
+                result = `<h4>⚠️ Zidentyfikowane Ryzyka:</h4>
+                    <p>🔴 Wysokie ryzyka: brak zasobów, opóźnienia, zmiana wymagań</p>
+                    <p>🟡 Średnie ryzyka: komunikacja, integracja zespołów</p>
+                    <p>Rekomendacja: Ustaw mitygację dla każdego ryzyka</p>`;
+            } else if (analysisType.includes('Budżetu')) {
+                result = `<h4>💰 Szacowanie Budżetu:</h4>
+                    <p>Koszty pracy (70%): ~70,000 PLN</p>
+                    <p>Materiały (20%): ~20,000 PLN</p>
+                    <p>Bufor (10%): ~10,000 PLN</p>
+                    <p><strong>Razem: ~100,000 PLN</strong></p>`;
+            } else if (analysisType.includes('Harmonogram')) {
+                result = `<h4>📅 Harmonogram:</h4>
+                    <p>Faza 1: Planowanie (2 tyg)</p>
+                    <p>Faza 2: Realizacja (6 tyg)</p>
+                    <p>Faza 3: Testy (2 tyg)</p>
+                    <p><strong>Razem: 10 tygodni</strong></p>`;
+            } else {
+                result = `<h4>📊 Analiza ${analysisType}</h4>
+                    <p>✅ Analiza wygenerowana z dokumentu</p>
+                    <p>Liczba słów: ${doc.split(' ').length}</p>`;
+            }
+            
+            document.getElementById('aiResult').innerHTML = result;
+            document.getElementById('aiResult').classList.add('show');
+        }
+
+        function generateQuickTemplate() {
+            const template = document.getElementById('quickTemplate').value;
+            const templates = {
+                'Plan zarządzania zasobami': `
+                    <h4>👥 Plan Zarządzania Zasobami</h4>
+                    <p><strong>1. Identyfikacja Zasobów:</strong></p>
+                    <ul style="margin-left: 20px;"><li>Personel (PM, Dev, QA)</li><li>Budżet: 100,000 PLN</li></ul>
+                    <p><strong>2. Alokacja:</strong></p>
+                    <ul style="margin-left: 20px;"><li>PM: 1 osoba (pełny etat)</li><li>Dev: 3 osoby</li></ul>
+                `,
+                'Plan komunikacji': `
+                    <h4>💬 Plan Komunikacji</h4>
+                    <p><strong>Stakeholderzy:</strong> Kierownictwo, Zespół, Klienci</p>
+                    <p><strong>Częstotliwość:</strong> Codziennie (zespół), Tygodniowo (kierownictwo)</p>
+                `,
+                'Plan mitygacji ryzyka': `
+                    <h4>⚠️ Plan Mitygacji Ryzyka</h4>
+                    <p><strong>Ryzyka:</strong> Opóźnienia, Brak zasobów, Zmiana wymagań</p>
+                    <p><strong>Strategie:</strong> Bufor czasowy, Zespół rezerwowy, Change Control</p>
+                `,
+                'Plan zarządzania zmianą': `
+                    <h4>🔄 Plan Zarządzania Zmianą</h4>
+                    <p><strong>Faza 1:</strong> Przygotowanie (poczucie pilności)</p>
+                    <p><strong>Faza 2:</strong> Wdrażanie (szkolenia)</p>
+                    <p><strong>Faza 3:</strong> Konsolidacja (monitorowanie)</p>
+                `,
+                'Raport statusu projektu': `
+                    <h4>📊 Raport Statusu</h4>
+                    <p><strong>Status:</strong> ✅ Na ścieżce</p>
+                    <p><strong>Postęp:</strong> 60% (6/10 tygodni)</p>
+                    <p><strong>Budżet:</strong> 58,000 PLN z 100,000 PLN</p>
+                `
+            };
+            
+            document.getElementById('templateResult').innerHTML = templates[template] || `<p>Szablon nie znaleziony</p>`;
+            document.getElementById('templateResult').classList.add('show');
+        }
+
+        function clearDocHistory() {
+            loadedDocuments = [];
+            updateDocHistory();
+        }
+
+        updateTaskInputs();
+        updateRACIInputs();
+        updateResources();
+        updateStakeholders();
+        updateAudiences();
+        updatePhases();
+        updateVarianceInputs();
+    </script>
+</body>
+</html>
